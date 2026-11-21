@@ -1,14 +1,14 @@
 # pangenome-synteny
 
-Comparing pangenome graphs of two related species: synteny between the graphs, telling insertions from deletions, sweeps and fixed differences between breeds, and what the variation does to genes. Plus a few figures to make the differences visible.
+A comparison of the pangenome graphs of two related species. It looks at synteny between the graphs, whether structural variants are insertions or deletions, sweeps and fixed differences between breeds, and what the variation does to genes. I also made some figures to show the differences.
 
 ## Why
 
 A pangenome graph puts many genome assemblies of one species together, so structural variants show up as bubbles and alternative routes instead of being lost against one reference genome. Most tools work inside one graph. Comparing the graphs of two species, for example chicken and turkey, is much less developed, and so is showing the differences in a way people can read.
 
-I wanted to see which parts of that comparison I could build myself, and where it gets hard. I wrote the graph reading, site calling and comparison code from scratch in Python, so I would understand each step instead of only running existing tools.
+I wanted to see which parts of that comparison I could build myself, and where it gets hard. I wrote the code for reading the graphs, calling sites and comparing them myself in Python, because I learn a method best when I build it.
 
-I don't have chicken and turkey pangenome graphs here, and they are too big to build in this environment. So the main test is a simulation with a known answer: two small bird-like genomes with breeds, structural variants and rearrangements I put in on purpose. I then ran the same graph code on a real pangenome graph of a human locus, to see that it holds up on real data.
+I don't have chicken and turkey pangenome graphs here, and they are too big to build in this environment. So the main test is a simulation where I know the answer. It has two small bird-like genomes with breeds, structural variants and rearrangements that I put in on purpose. After that I ran the same code on a real pangenome graph of a human locus, to see whether it also works on real data.
 
 ## Questions
 
@@ -29,17 +29,17 @@ I don't have chicken and turkey pangenome graphs here, and they are too big to b
 7. `06_real_lpa.py` runs the site calling and a repeat count on the real graph.
 8. `check_test_results.py` compares everything with the truth.
 
-Some choices along the way:
+A few decisions I made:
 
 The synteny anchors are k-mers that occur once in turkey and at most twice in chicken. If I had asked for unique k-mers in both, the duplicated chicken region would have had no anchors at all, and the duplication would have been invisible.
 
-To polarise an SV, I look up the k-mers of its sequence in the other species. If the sequence is there, it is old, so the haplotypes without it carry a deletion. If it is not there, it is new: an insertion. The cut-off between the two is not a fixed number. It is calibrated on the genome itself, from random reference windows (old sequence) and the same windows shuffled (no homology). This matters because the share of k-mers that survive depends on how far apart the species are. My first version used a fixed cut-off, and it broke as soon as I made the species more divergent.
+To polarise an SV, I look up the k-mers of its sequence in the other species. If the sequence is there, it is old, and the haplotypes without it carry a deletion. If it isn't, the sequence is new and the SV is an insertion. I don't use a fixed cut-off between the two. Instead I set it from the genome itself, using random windows of the reference (old sequence) and the same windows shuffled (no homology). I did it this way because the share of k-mers that survive depends on how far apart the species are. My first version used a fixed cut-off, and it broke as soon as I made the species more divergent.
 
 A sweep candidate is a window where one breed keeps less than 20% of its usual diversity while the other breed keeps at least half. Windows with fewer than 20 sites are not tested, because the short last window of a chromosome gave a false sweep in one of my tests.
 
 ### The simulation
 
-Two species, chicken and turkey, come from an ancestor with four chromosomes (860 kb in total). Each lineage has 2% substitutions, so the species differ at about 4% of sites. Built in:
+Two species, chicken and turkey, come from an ancestor with four chromosomes (860 kb in total). Each lineage has 2% substitutions, so the species differ at about 4% of sites. This is what I built in.
 
 | Built into the simulation | What the analysis should find |
 | --- | --- |
@@ -83,20 +83,20 @@ Settings are in `config/settings.yaml`. The simulation keeps its own parameters 
 ## Limitations
 
 * The simulated genomes are random sequence without repeats or transposons. Real bird genomes have them, and they make both anchoring and site calling much harder. The real LPA graph shows a little of this, but only for one locus.
-* Synteny is computed between the two reference paths, not between whole graphs. The graph part comes in when SVs are polarised and when sites are called. A real graph-to-graph method would also align the alternative routes, which I have not done.
+* Synteny is computed between the two reference paths, not between whole graphs. The graphs themselves are only used for calling sites and polarising SVs. A real graph-to-graph method would also align the alternative routes, which I have not done.
 * My site calling only works between nodes that every path passes once. Nested and overlapping variants end up as one multi-allelic site, which is fine for counting but not for interpreting each variant.
 * With 8 haplotypes per breed, alleles become fixed by chance quite often. Each run has a few fixed SNPs that nobody planted (8 in chicken with the default seed, two of them inside the sweep), so a single fixed site means little without a window around it or a functional effect.
 * The gene comparison looks up exon k-mers in the other reference. It finds missing, moved and duplicated genes, but not smaller changes like a lost exon between species.
 
 ## Results on the simulated species
 
-With the default seed: 6,345 nodes in the chicken graph and 5,961 in the turkey graph.
+With the default seed, the chicken graph has 6,345 nodes and the turkey graph 5,961.
 
 ### Synteny
 
 ![synteny ribbons](results/test/synteny_ribbons.png)
 
-353,652 k-mer anchors chained into 12 synteny blocks. All five planted events came out, with no extra ones:
+The 353,652 k-mer anchors formed 12 synteny blocks. All five planted events were found, and nothing else.
 
 | event | found (chicken coordinates) | planted |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ The interactive dot plot (`synteny_interactive.html`) shows the same anchors. Yo
 
 ### Insertion or deletion?
 
-All 79 chicken SVs and all 73 turkey SVs were polarised correctly. Calling them from the reference assembly alone ("present in the reference, so the others have a deletion") was right for only 38 of 79 and 35 of 73, which is no better than a coin toss. That is because the reference carries the new allele about half the time. In a real pangenome this happens too, since a reference genome is just one individual.
+All 79 chicken SVs and all 73 turkey SVs were polarised correctly. Calling them from the reference assembly alone ("present in the reference, so the others have a deletion") was right for only 38 of 79 and 35 of 73, so about half. The reason is that the reference carries the new allele about half the time. In a real pangenome this happens too, since a reference genome is just one individual.
 
 For old sequence, about half of the 17-mers were also found in the other species. For new sequence, none were, so the calibrated cut-off came out at 0.25.
 
@@ -120,21 +120,21 @@ For old sequence, about half of the 17-mers were also found in the other species
 
 ![sweep](results/test/sweep_haplotypes.png)
 
-One sweep candidate: WL on chr1, 40-80 kb, exactly the planted region (the windows are 20 kb). In the haplotype view the WL rows become identical there, while RIR stays mixed.
+There was one sweep candidate, in WL on chr1 at 40-80 kb, which is exactly the planted region (the windows are 20 kb). In the haplotype view the WL rows become identical there, while RIR stays mixed.
 
-The planted exon deletion in G_fix was the only fixed SV: all 8 BB haplotypes skip the SV node and all 8 HER haplotypes go through it.
+The planted exon deletion in G_fix was the only fixed SV. All 8 BB haplotypes skip the SV node, and all 8 HER haplotypes go through it.
 
 ![SV in gene](results/test/sv_in_gene.png)
 
 ### Genes
 
-36 of 42 chicken genes were conserved in turkey. The others: G_inv inverted, G_del absent from turkey, G_trans translocated, and both chicken copies of G_dup hitting the same turkey gene. G25 also came out as translocated. I had not planted it, but it happened to lie in the translocated segment, so that is correct. Within species, 17 chicken SVs and 16 turkey SVs remove or add exon sequence.
+36 of 42 chicken genes were conserved in turkey. Of the other six, G_inv was inverted, G_del was missing from turkey, G_trans was translocated, and both chicken copies of G_dup hit the same turkey gene. G25 also came out as translocated. I had not planted it, but it happened to lie in the translocated segment, so that is correct. Within species, 17 chicken SVs and 16 turkey SVs remove or add exon sequence.
 
 ## Other simulated studies
 
-I ran everything again with ten other seeds. The first time, nine of them passed all 21 checks. In seed 5, an extra SV came out as fixed between the breeds. It was inside the planted chicken sweep: the sweep fixes every allele in WL, and RIR happened to carry the other allele there. That is a real consequence of a sweep, so the check now allows fixed SVs inside the sweep window, and all ten seeds pass.
+I ran everything again with ten other seeds. The first time, nine of them passed all 21 checks. In seed 5, an extra SV came out as fixed between the breeds. It was inside the planted chicken sweep. The sweep fixes every allele in WL, and RIR happened to carry the other allele there. That is a real consequence of a sweep, so the check now allows fixed SVs inside the sweep window, and all ten seeds pass.
 
-Then I made the species more divergent, because chicken and turkey are further apart than 4%:
+Then I made the species more divergent, because chicken and turkey are further apart than 4%.
 
 | difference between species | chicken SVs right | turkey SVs right | reference-only call | checks passed |
 | --- | --- | --- | --- | --- |
@@ -145,15 +145,15 @@ Then I made the species more divergent, because chicken and turkey are further a
 
 This is where the fixed cut-off failed in my first version. At 12% divergence it got only 30 of 68 chicken SVs right, worse than the reference-only call. With the calibrated cut-off the accuracy goes down slowly as the species drift apart. That is what you would expect, since fewer k-mers survive and short SVs have less to go on. At 8% the duplication edge was also 3 kb off with the old method, and the short end window gave the false sweep mentioned above.
 
-## Real data: the human LPA locus
+## Real data from the human LPA locus
 
 ![LPA](results/real/real_lpa_copy_number.png)
 
 To check the graph code on something real, I used the LPA graph from the odgi test data. It holds the CHM13 assembly and two haplotypes each from six HPRC samples (13 paths, 3,751 nodes). LPA carries the KIV-2 repeat, a unit of about 5.5 kb that people carry in very different numbers of copies.
 
-The site calling found 592 core anchors and 539 sites (412 SNPs, 123 small indels, 4 larger complex variants). 911 nodes are passed more than once by several paths: that is the repeat. Counting how often each haplotype passes through these nodes gives between 9 and 26 copies.
+The site calling found 592 core anchors and 539 sites (412 SNPs, 123 small indels, 4 larger complex variants). 911 nodes are passed more than once by several paths, and these nodes are the repeat. Counting how often each haplotype passes through these nodes gives between 9 and 26 copies.
 
-To check that count against something independent, I compared it with the length of each haplotype path. If the count is right, every extra copy should add one repeat unit. It does: 5.36 kb per extra copy (r = 0.92), against 5.72 kb for the repeat nodes in the graph. One HG00733 haplotype sits well below the line, with 24 copies but a short path. Most likely that contig does not cover the whole locus, which shows that path length is not a safe measure on its own.
+To check that count against something independent, I compared it with the length of each haplotype path. If the count is right, every extra copy should add one repeat unit, and it does. Each extra copy adds 5.36 kb (r = 0.92), and the repeat nodes in the graph add up to 5.72 kb. One HG00733 haplotype sits well below the line, with 24 copies but a short path. Most likely that contig does not cover the whole locus, so path length alone is not a safe measure.
 
 ## References
 
