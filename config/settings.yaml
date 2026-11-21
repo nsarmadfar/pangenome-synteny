@@ -1,0 +1,38 @@
+# Analysis settings. The simulation keeps its own parameters in
+# scripts/simulate_pangenomes.py, so the analysis cannot see them.
+
+species:
+  chicken:
+    gfa: chicken.gfa
+    genes: chicken_genes.tsv
+    ref_sample: GGref          # reference assembly path (PanSN sample name)
+    groups: {WL: "^WL", RIR: "^RIR"}
+  turkey:
+    gfa: turkey.gfa
+    genes: turkey_genes.tsv
+    ref_sample: MGref
+    groups: {BB: "^BB", HER: "^HER"}
+
+synteny:
+  k: 21                 # k-mer size for anchors between the two graphs
+  max_gap: 8000         # bp; anchors further apart start a new block
+  min_anchors: 40       # a block needs at least this many anchors
+  min_block: 4000       # bp on species A
+  breakpoint_tolerance: 3000   # bp, used only by the checks
+
+polarise:
+  k: 17
+  calibration_windows: 300   # random reference windows used to set the cut-off
+  window_len: 1000
+  min_kmers: 50              # shorter SV alleles are reported as unclear
+
+selection:
+  window: 20000         # bp on the reference path
+  min_sites: 20         # windows with fewer sites are not tested
+  sweep_ratio: 0.2      # breed diversity below this share of its genome median
+  other_ratio: 0.5      # while the other breed keeps at least this share
+  fixed_min_diff: 0.95  # |p1 - p2| for a fixed difference between breeds
+
+real:
+  gfa: data/real/LPA.gfa
+  ref_sample: chm13

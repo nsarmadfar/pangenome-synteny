@@ -1,0 +1,74 @@
+site	chrom	ref_start	length	event	gene	effect	carries_sequence_BB	carries_sequence_HER
+turkey:chr1:32	chr1	17276	388	deletion		intergenic	0.875	0.625
+turkey:chr1:48	chr1	26564	2049	deletion		intergenic	0.875	0.625
+turkey:chr1:54	chr1	29941	477	deletion		intergenic	0.25	0.375
+turkey:chr1:72	chr1	39302	574	deletion		intergenic	0.125	0.375
+turkey:chr1:88	chr1	46465	372	insertion		intergenic	0.375	0.875
+turkey:chr1:112	chr1	54610	254	deletion	G21	exonic	0.75	0.375
+turkey:chr1:183	chr1	90448	282	deletion		intergenic	0.625	0.625
+turkey:chr1:188	chr1	91766	1669	deletion		intergenic	0.0	0.25
+turkey:chr1:222	chr1	109318	409	deletion		intergenic	0.875	0.5
+turkey:chr1:301	chr1	140375	240	insertion		intergenic	0.75	0.375
+turkey:chr1:333	chr1	151566	589	insertion		intergenic	0.375	0.125
+turkey:chr1:343	chr1	153686	389	deletion		intergenic	0.5	0.5
+turkey:chr1:349	chr1	156530	1128	deletion	G15	exonic	0.875	0.375
+turkey:chr1:358	chr1	160178	1523	insertion		intergenic	0.5	0.0
+turkey:chr1:370	chr1	167309	2397	deletion		intergenic	1.0	0.75
+turkey:chr1:374	chr1	169090	780	deletion		intergenic	0.125	0.0
+turkey:chr1:406	chr1	179102	530	deletion	G04	exonic	0.875	0.625
+turkey:chr1:424	chr1	183297	282	insertion		intergenic	0.75	0.625
+turkey:chr1:449	chr1	190387	2462	deletion		intergenic	0.625	0.625
+turkey:chr1:491	chr1	201902	1245	deletion		intergenic	0.5	1.0
+turkey:chr1:539	chr1	226497	665	deletion		intergenic	0.375	1.0
+turkey:chr1:585	chr1	241974	305	deletion		intergenic	0.0	0.25
+turkey:chr1:591	chr1	244334	1247	deletion	G07	intronic	1.0	1.0
+turkey:chr1:598	chr1	249154	604	deletion		intergenic	0.625	0.375
+turkey:chr1:606	chr1	254528	353	insertion	G26	exonic	0.25	0.0
+turkey:chr1:653	chr1	269565	703	insertion		intergenic	0.875	0.875
+turkey:chr2:37	chr2	18555	521	insertion		intergenic	0.25	0.625
+turkey:chr2:93	chr2	43021	350	deletion	G_fix	exonic	0.0	1.0
+turkey:chr2:128	chr2	60516	1181	insertion		intergenic	0.75	1.0
+turkey:chr2:135	chr2	62786	1408	deletion	G23	exonic	1.0	0.5
+turkey:chr2:144	chr2	67745	2576	deletion		intergenic	0.25	0.0
+turkey:chr2:173	chr2	76433	669	deletion	G05	exonic	0.625	0.875
+turkey:chr2:264	chr2	111942	262	insertion		intergenic	0.25	0.25
+turkey:chr2:284	chr2	120279	235	insertion		intergenic	0.25	0.25
+turkey:chr3:8	chr3	4337	1168	insertion		intergenic	0.25	0.25
+turkey:chr3:42	chr3	19684	2293	deletion		intergenic	0.625	0.5
+turkey:chr3:49	chr3	24786	1405	insertion		intergenic	0.25	0.125
+turkey:chr3:50	chr3	27048	447	deletion		intergenic	0.875	0.375
+turkey:chr3:53	chr3	27827	664	insertion		intergenic	0.25	0.875
+turkey:chr3:70	chr3	31819	2224	deletion		intergenic	0.25	0.5
+turkey:chr3:81	chr3	36279	2270	deletion	G17	exonic	0.75	0.125
+turkey:chr3:106	chr3	46416	771	deletion		intergenic	0.5	0.5
+turkey:chr3:116	chr3	53183	370	insertion		intergenic	0.625	0.625
+turkey:chr3:148	chr3	65246	1328	deletion		intergenic	0.5	0.625
+turkey:chr3:181	chr3	80455	249	deletion		intergenic	0.75	1.0
+turkey:chr3:252	chr3	113580	381	insertion		intergenic	0.125	0.0
+turkey:chr3:254	chr3	114418	2745	deletion		intergenic	0.5	0.5
+turkey:chr3:265	chr3	121011	2917	insertion	G12	exonic	0.25	1.0
+turkey:chr3:270	chr3	122336	379	deletion	G12	exonic	0.875	0.75
+turkey:chr3:327	chr3	146477	600	insertion		intergenic	0.5	0.0
+turkey:chr3:332	chr3	147811	263	insertion		intergenic	1.0	1.0
+turkey:chr4:7	chr4	4383	584	insertion	G30	intronic	0.375	0.25
+turkey:chr4:11	chr4	6273	857	deletion	G30	intronic	0.0	0.125
+turkey:chr4:42	chr4	22014	2548	insertion		intergenic	1.0	0.875
+turkey:chr4:55	chr4	32250	1440	deletion	G13	exonic	0.625	0.5
+turkey:chr4:154	chr4	83794	1867	deletion	G25	exonic	0.625	0.5
+turkey:chr4:206	chr4	108164	324	deletion		intergenic	1.0	0.5
+turkey:chr4:211	chr4	110774	606	deletion	G24	exonic	0.625	0.75
+turkey:chr4:217	chr4	113373	444	deletion	G24	exonic	0.625	1.0
+turkey:chr4:227	chr4	117106	1441	insertion		intergenic	0.25	0.125
+turkey:chr4:281	chr4	136855	914	insertion		intergenic	1.0	0.875
+turkey:chr4:298	chr4	142975	228	deletion		intergenic	0.75	0.875
+turkey:chr4:317	chr4	149648	882	insertion	G14	intronic	0.0	0.125
+turkey:chr4:319	chr4	151337	1712	deletion	G14	exonic	0.0	0.0
+turkey:chr4:328	chr4	155796	2667	deletion		intergenic	0.625	0.75
+turkey:chr4:334	chr4	160335	599	insertion		intergenic	0.375	0.0
+turkey:chr5:11	chr5	6976	587	insertion		intergenic	0.875	0.25
+turkey:chr5:35	chr5	20486	1468	insertion		intergenic	0.5	0.625
+turkey:chr5:65	chr5	35313	249	insertion		intergenic	0.5	1.0
+turkey:chr5:79	chr5	40514	684	deletion	G09	exonic	1.0	1.0
+turkey:chr5:115	chr5	55108	1861	insertion		intergenic	0.0	0.25
+turkey:chr5:147	chr5	69325	285	deletion		intergenic	0.125	0.0
+turkey:chr5:182	chr5	85088	268	deletion	G16	intronic	0.5	0.5

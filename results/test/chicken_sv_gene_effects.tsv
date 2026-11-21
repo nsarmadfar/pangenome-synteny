@@ -1,0 +1,80 @@
+site	chrom	ref_start	length	event	gene	effect	carries_sequence_WL	carries_sequence_RIR
+chicken:chr1:48	chr1	19159	519	insertion		intergenic	0.5	0.375
+chicken:chr1:54	chr1	23980	663	insertion	G20	exonic	0.5	0.875
+chicken:chr1:69	chr1	32919	457	deletion		intergenic	1.0	0.625
+chicken:chr1:78	chr1	38920	316	insertion		intergenic	0.125	0.25
+chicken:chr1:229	chr1	102956	1889	deletion		intergenic	0.5	0.75
+chicken:chr1:241	chr1	108136	1057	deletion		intergenic	0.0	0.0
+chicken:chr1:329	chr1	139905	282	insertion		intergenic	0.625	0.625
+chicken:chr1:366	chr1	155575	671	deletion	G15	exonic	0.75	0.5
+chicken:chr1:372	chr1	157427	480	deletion	G15	intronic	0.5	0.375
+chicken:chr1:390	chr1	164719	609	insertion		intergenic	0.125	0.625
+chicken:chr1:396	chr1	167344	413	insertion		intergenic	0.5	0.0
+chicken:chr1:421	chr1	179485	220	deletion	G04	exonic	0.125	0.25
+chicken:chr1:441	chr1	188655	492	insertion		intergenic	0.375	0.375
+chicken:chr1:461	chr1	198629	416	deletion		intergenic	0.5	0.875
+chicken:chr1:491	chr1	210052	2659	insertion		intergenic	1.0	0.875
+chicken:chr1:503	chr1	215926	357	insertion		intergenic	0.25	0.5
+chicken:chr1:548	chr1	233056	202	insertion		intergenic	1.0	0.375
+chicken:chr1:576	chr1	251762	2423	insertion		intergenic	0.625	0.875
+chicken:chr1:587	chr1	259182	1363	insertion		intergenic	0.875	1.0
+chicken:chr1:637	chr1	283906	819	insertion	G26	exonic	1.0	0.875
+chicken:chr2:17	chr2	8652	212	deletion	G35	intronic	0.25	0.375
+chicken:chr2:41	chr2	18270	2432	insertion		intergenic	1.0	0.875
+chicken:chr2:48	chr2	23237	2935	insertion		intergenic	0.75	0.75
+chicken:chr2:158	chr2	68410	401	deletion	G23	exonic	0.375	0.5
+chicken:chr2:174	chr2	75403	2839	insertion		intergenic	0.875	0.5
+chicken:chr2:207	chr2	90439	613	insertion		intergenic	0.0	0.0
+chicken:chr2:219	chr2	95505	1388	insertion	G33	exonic	0.625	0.125
+chicken:chr2:236	chr2	103191	1046	insertion		intergenic	0.875	0.875
+chicken:chr2:241	chr2	108565	260	deletion		intergenic	0.125	0.25
+chicken:chr2:250	chr2	113269	743	insertion		intergenic	0.75	0.375
+chicken:chr2:257	chr2	116002	2270	deletion	G08	exonic	0.75	0.75
+chicken:chr2:278	chr2	129210	1536	deletion		intergenic	0.75	0.875
+chicken:chr2:340	chr2	155848	346	deletion		intergenic	0.375	0.125
+chicken:chr2:357	chr2	162002	921	insertion	G34	exonic	0.25	0.5
+chicken:chr2:364	chr2	164477	842	deletion	G34	exonic	0.125	0.25
+chicken:chr2:383	chr2	174624	409	insertion	G09	exonic	1.0	0.75
+chicken:chr2:413	chr2	186559	1393	insertion	G31	intronic	0.375	0.5
+chicken:chr2:445	chr2	200551	476	deletion		intergenic	0.25	0.75
+chicken:chr2:465	chr2	210706	1283	deletion		intergenic	0.5	0.25
+chicken:chr2:490	chr2	219985	231	insertion		intergenic	0.375	0.0
+chicken:chr2:503	chr2	224502	1602	insertion		intergenic	0.625	0.625
+chicken:chr3:27	chr3	10406	292	deletion	G19	exonic	0.25	0.25
+chicken:chr3:53	chr3	23145	850	insertion		intergenic	0.375	0.125
+chicken:chr3:67	chr3	30964	1435	deletion		intergenic	1.0	0.625
+chicken:chr3:93	chr3	41405	474	deletion	G17	exonic	0.125	0.25
+chicken:chr3:98	chr3	43864	319	deletion		intergenic	1.0	0.875
+chicken:chr3:105	chr3	46408	586	deletion	G06	exonic	0.5	0.375
+chicken:chr3:111	chr3	49621	469	deletion		intergenic	0.875	0.25
+chicken:chr3:112	chr3	50503	442	insertion		intergenic	0.5	0.5
+chicken:chr3:118	chr3	52523	2972	insertion		intergenic	0.0	0.75
+chicken:chr3:128	chr3	59078	1219	insertion		intergenic	1.0	0.75
+chicken:chr3:227	chr3	96057	711	deletion		intergenic	0.5	0.25
+chicken:chr3:251	chr3	105358	405	deletion		intergenic	0.5	0.875
+chicken:chr3:273	chr3	114485	641	deletion	G10	intronic	1.0	1.0
+chicken:chr3:288	chr3	120478	2117	deletion		intergenic	0.625	0.0
+chicken:chr3:298	chr3	125635	278	deletion		intergenic	0.0	0.0
+chicken:chr3:317	chr3	132464	734	insertion	G02	intronic	0.125	0.25
+chicken:chr3:340	chr3	139185	674	deletion		intergenic	0.125	0.0
+chicken:chr3:385	chr3	162760	204	deletion		intergenic	0.875	0.125
+chicken:chr3:399	chr3	166315	232	insertion	G12	exonic	0.0	0.0
+chicken:chr3:433	chr3	182274	2633	deletion		intergenic	0.5	0.375
+chicken:chr3:447	chr3	194294	553	deletion		intergenic	0.25	0.625
+chicken:chr4:9	chr4	6007	208	insertion	G30	intronic	0.875	0.875
+chicken:chr4:21	chr4	10118	1336	deletion		intergenic	0.25	0.5
+chicken:chr4:23	chr4	10958	411	insertion		intergenic	0.0	0.125
+chicken:chr4:28	chr4	14813	917	insertion		intergenic	0.625	0.375
+chicken:chr4:41	chr4	20856	768	insertion		intergenic	0.125	0.625
+chicken:chr4:46	chr4	24565	472	insertion		intergenic	0.125	0.125
+chicken:chr4:58	chr4	29222	277	insertion	G13	exonic	0.125	0.0
+chicken:chr4:65	chr4	31631	382	deletion	G13	exonic	0.75	0.875
+chicken:chr4:108	chr4	42917	251	insertion	G03	intronic	0.5	0.875
+chicken:chr4:129	chr4	50187	2835	insertion		intergenic	0.875	0.875
+chicken:chr4:135	chr4	51727	2516	deletion		intergenic	0.875	0.5
+chicken:chr4:147	chr4	56748	1519	insertion		intergenic	0.625	0.75
+chicken:chr4:165	chr4	67314	219	deletion	G36	intronic	0.875	0.625
+chicken:chr4:169	chr4	68598	559	deletion		intergenic	1.0	0.625
+chicken:chr4:182	chr4	72752	2076	deletion	G24	exonic	0.875	0.75
+chicken:chr4:307	chr4	130032	521	insertion		intergenic	0.0	0.25
+chicken:chr4:318	chr4	133504	2137	deletion		intergenic	0.0	0.0

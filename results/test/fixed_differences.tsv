@@ -1,0 +1,11 @@
+species	site	chrom	ref_start	type	length	breed1	alt_breed1	breed2	alt_breed2
+chicken	chicken:chr1:91	chr1	46625	SNP	0	WL	0.0	RIR	1.0
+chicken	chicken:chr1:159	chr1	77308	SNP	0	WL	1.0	RIR	0.0
+chicken	chicken:chr1:204	chr1	92885	SNP	0	WL	0.0	RIR	1.0
+chicken	chicken:chr1:420	chr1	179197	SNP	0	WL	0.0	RIR	1.0
+chicken	chicken:chr2:109	chr2	54741	SNP	0	WL	0.0	RIR	1.0
+chicken	chicken:chr3:25	chr3	10117	SNP	0	WL	0.0	RIR	1.0
+chicken	chicken:chr3:71	chr3	34030	SNP	0	WL	0.0	RIR	1.0
+chicken	chicken:chr3:339	chr3	138583	SNP	0	WL	1.0	RIR	0.0
+turkey	turkey:chr2:93	chr2	43021	SV_presence_absence	350	BB	1.0	HER	0.0
+turkey	turkey:chr4:40	chr4	20318	SNP	0	BB	0.0	HER	1.0

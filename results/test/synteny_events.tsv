@@ -1,0 +1,6 @@
+type	a_chrom	a_start	a_end	b_chrom	detail
+inversion	chr1	100725	149092	chr1	block on the opposite strand inside a syntenic run
+missing_in_b	chr1	218874	233907	chr1	15033 bp in A, 33 bp in B
+fission	chr2	135460	135460	chr2+chr5	chr2 of species A is chr2 and chr5 in species B
+translocation	chr3	61727	100986	chr4	segment sits on chr4 in species B, flanks on chr3
+duplication_in_a	chr4	84234	114214	chr4	14980 bp of chr4:123271-138251 found twice in species A
