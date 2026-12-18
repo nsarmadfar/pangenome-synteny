@@ -1,12 +1,16 @@
 # pangenome-synteny
 
-A comparison of the pangenome graphs of two related species. It looks at synteny between the graphs, whether structural variants are insertions or deletions, sweeps and fixed differences between breeds, and what the variation does to genes. I also made some figures to show the differences.
+A comparison of the pangenome graphs of two related species. It looks at synteny between the graphs, whether structural variants are insertions or deletions, sweeps and fixed differences between breeds, and what the variation does to genes. There are also some figures that show the differences.
+
+## How this project was made
+
+I made this project with the help of Claude, an AI assistant from Anthropic. I chose the question. Claude designed the analysis, wrote the code and the tests, and wrote the first version of this README. I read the results and figures, checked whether they made biological sense, and asked for changes when something looked wrong. When this README says "I", it means this shared work, but the code and most of the analysis choices are Claude's.
 
 ## Why
 
 A pangenome graph puts many genome assemblies of one species together, so structural variants show up as bubbles and alternative routes instead of being lost against one reference genome. Most tools work inside one graph. Comparing the graphs of two species, for example chicken and turkey, is much less developed, and so is showing the differences in a way people can read.
 
-I wanted to see which parts of that comparison I could build myself, and where it gets hard. I wrote the code for reading the graphs, calling sites and comparing them myself in Python, because I learn a method best when I build it.
+I wanted to see which parts of that comparison can be built without a ready-made tool, and where it gets hard. So the code for reading the graphs, calling sites and comparing them is written directly in Python instead of using an existing pangenome tool.
 
 I don't have chicken and turkey pangenome graphs here, and they are too big to build in this environment. So the main test is a simulation where I know the answer. It has two small bird-like genomes with breeds, structural variants and rearrangements that I put in on purpose. After that I ran the same code on a real pangenome graph of a human locus, to see whether it also works on real data.
 
