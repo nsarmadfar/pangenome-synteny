@@ -169,7 +169,8 @@ def find_events(blocks, chrom_len):
                     ev.append({"type": "duplication_in_a", "a_chrom": x.a_chrom, "a_start": int(min(a_pos)),
                                "a_end": int(max(a_pos)), "b_chrom": b_chrom,
                                "detail": f"{hi - lo} bp of {b_chrom}:{lo}-{hi} found twice in species A"})
-    return pd.DataFrame(ev)
+    # keep the header when nothing is found, so the next steps can still read the file
+    return pd.DataFrame(ev, columns=["type", "a_chrom", "a_start", "a_end", "b_chrom", "detail"])
 
 
 def calibrate(ref_me, other_kmers, k, cfg, rng):

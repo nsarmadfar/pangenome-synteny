@@ -33,6 +33,8 @@ I don't have chicken and turkey pangenome graphs here, and they are too big to b
 7. `06_real_lpa.py` runs the site calling and a repeat count on the real graph.
 8. `check_test_results.py` compares everything with the truth.
 
+`controls.py` is run separately (`python scripts/controls.py`, about 4 minutes) and tests where the method fails.
+
 A few decisions I made:
 
 The synteny anchors are k-mers that occur once in turkey and at most twice in chicken. If I had asked for unique k-mers in both, the duplicated chicken region would have had no anchors at all, and the duplication would have been invisible.
@@ -136,7 +138,7 @@ The planted exon deletion in G_fix was the only fixed SV. All 8 BB haplotypes sk
 
 ## Other simulated studies
 
-I ran everything again with ten other seeds. The first time, nine of them passed all 21 checks. In seed 5, an extra SV came out as fixed between the breeds. It was inside the planted chicken sweep. The sweep fixes every allele in WL, and RIR happened to carry the other allele there. That is a real consequence of a sweep, so the check now allows fixed SVs inside the sweep window, and all ten seeds pass.
+I ran everything again with ten other seeds. The first time, nine of them passed all 21 checks. In seed 5, an extra SV came out as fixed between the breeds. It was inside the planted chicken sweep. The sweep fixes every allele in WL, and RIR happened to carry the other allele there. That is a real consequence of a sweep, so the check now allows fixed SVs inside the sweep window. Rerunning seed 5 later also crashed the figure step, because the first fixed SV was not inside a gene. That is fixed too, and all ten seeds now run to the end and pass.
 
 Then I made the species more divergent, because chicken and turkey are further apart than 4%.
 
@@ -149,6 +151,22 @@ Then I made the species more divergent, because chicken and turkey are further a
 
 This is where the fixed cut-off failed in my first version. At 12% divergence it got only 30 of 68 chicken SVs right, worse than the reference-only call. With the calibrated cut-off the accuracy goes down slowly as the species drift apart. That is what you would expect, since fewer k-mers survive and short SVs have less to go on. At 8% the duplication edge was also 3 kb off with the old method, and the short end window gave the false sweep mentioned above.
 
+## How this was checked
+
+The first checks only asked whether the planted signals were found. `scripts/controls.py`, also written with Claude, asks when the pipeline gets it wrong. Each control was run on five simulated pairs of species.
+
+| Control | Expected | Result |
+| --- | --- | --- |
+| No rearrangements and no sweep | nothing found | 0 events, 0 sweeps, 0 genes flagged |
+| Breed names shuffled between haplotypes | the sweep disappears | 0 sweeps |
+| New insertions are copies of a repeat that both species carry | insertions still recognised | 0 of 324 correct |
+
+The last control shows a real weakness. The method calls a sequence old if its k-mers occur anywhere in the other species. A new copy of a shared transposon also passes that test, so it is wrongly called a deletion. In real bird genomes this would matter. A better method would ask whether the sequence sits at the same place in the other species.
+
+The checks also found two bugs, both fixed now. The pipeline crashed when there were no rearrangements to report, and the figure step crashed when the first fixed variant was not inside a gene (seed 5).
+
+One earlier claim was too strong. In the LPA graph, path length is not an independent check of the copy number, because it is the sum of the same nodes that are counted as copies. An independent check would need another source, such as read depth or a published copy number for the same samples.
+
 ## Real data from the human LPA locus
 
 ![LPA](results/real/real_lpa_copy_number.png)
@@ -157,7 +175,7 @@ To check the graph code on something real, I used the LPA graph from the odgi te
 
 The site calling found 592 core anchors and 539 sites (412 SNPs, 123 small indels, 4 larger complex variants). 911 nodes are passed more than once by several paths, and these nodes are the repeat. Counting how often each haplotype passes through these nodes gives between 9 and 26 copies.
 
-To check that count against something independent, I compared it with the length of each haplotype path. If the count is right, every extra copy should add one repeat unit, and it does. Each extra copy adds 5.36 kb (r = 0.92), and the repeat nodes in the graph add up to 5.72 kb. One HG00733 haplotype sits well below the line, with 24 copies but a short path. Most likely that contig does not cover the whole locus, so path length alone is not a safe measure.
+I also compared that count with the length of each haplotype path. This is a consistency check, not an independent one, because the path length is the sum of the same nodes that are counted as copies. An independent check would need another source, such as read depth. Each extra copy adds 5.36 kb (r = 0.92), and the repeat nodes in the graph add up to 5.72 kb. One HG00733 haplotype sits well below the line, with 24 copies but a short path. Most likely that contig does not cover the whole locus, so path length alone is not a safe measure.
 
 ## References
 

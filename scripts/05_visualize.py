@@ -154,7 +154,7 @@ def sv_gene_plot(cfg, data_dir, out):
     sites = pd.read_csv(out / f"{sp}_sites.tsv", sep="\t").set_index("site")
     s = sites.loc[r.site]
     gname = eff.loc[r.site, "gene"]
-    g = genes[genes.gene == gname].iloc[0] if gname else None
+    g = genes[genes.gene == gname].iloc[0] if isinstance(gname, str) else None   # NaN: the SV is between genes
     lo = (g.start if g is not None else s.ref_start) - 2000
     hi = (g.end if g is not None else s.ref_end) + 2000
     fig, ax = plt.subplots(figsize=(10, 3.4))
